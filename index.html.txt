@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตลาดลงโฆษณาออนไลน์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4}
+header{background:#222;color:#fff;padding:15px;text-align:center;font-size:22px}
+.container{max-width:900px;margin:auto;padding:20px}
+.ad{background:#fff;padding:15px;margin-bottom:15px;border-radius:6px;border-left:5px solid #2196f3}
+.premium{border-left:5px solid gold;background:#fffbe6}
+small{color:#666}
+form{background:#fff;padding:20px;border-radius:6px;margin-top:30px}
+input,textarea,select{width:100%;padding:10px;margin-bottom:10px}
+button{background:#2196f3;color:#fff;border:none;padding:12px;width:100%;font-size:16px;border-radius:4px;cursor:pointer}
+footer{text-align:center;padding:15px;font-size:12px;color:#777}
+.badge{color:gold;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>📢 เว็บลงโฆษณา / ประกาศออนไลน์</header>
+
+<div class="container">
+
+<h2>🔥 โฆษณาล่าสุด</h2>
+<div id="ads"></div>
+
+<h2>➕ ลงโฆษณา</h2>
+<form onsubmit="addAd(event)">
+  <input id="name" placeholder="ชื่อผู้ลง / ร้านค้า" required>
+  <input id="title" placeholder="หัวข้อโฆษณา" required>
+  <textarea id="detail" placeholder="รายละเอียด" required></textarea>
+  <input id="contact" placeholder="LINE / เบอร์ / FB" required>
+
+  <select id="type">
+    <option value="normal">ลงฟรี</option>
+    <option value="premium">⭐ พรีเมียม (ปักหมุด)</option>
+  </select>
+
+  <label>แนบสลิป (ถ้ามีพรีเมียม)</label>
+  <input type="file" accept="image/*">
+
+  <button type="submit">ส่งโฆษณา</button>
+  <small>📌 พรีเมียม 99–199 บาท / 7 วัน (รอแอดมินอนุมัติ)</small>
+</form>
+
+</div>
+
+<footer>© 2026 ตลาดโฆษณาออนไลน์</footer>
+
+<script>
+let ads = JSON.parse(localStorage.getItem("ads")) || [];
+const adsDiv = document.getElementById("ads");
+
+function renderAds(){
+  adsDiv.innerHTML="";
+  ads.sort((a,b)=>b.premium-a.premium);
+  ads.forEach(ad=>{
+    const div=document.createElement("div");
+    div.className="ad"+(ad.premium?" premium":"");
+    div.innerHTML=`
+      <h3>${ad.premium?"<span class='badge'>⭐ พรีเมียม</span> ":""}${ad.title}</h3>
+      <p>${ad.detail}</p>
+      <small>👤 ${ad.name} | 📞 ${ad.contact}</small><br>
+      <small>⏳ สถานะ: ${ad.status}</small>
+    `;
+    adsDiv.appendChild(div);
+  });
+}
+
+function addAd(e){
+  e.preventDefault();
+  const ad={
+    name:name.value,
+    title:title.value,
+    detail:detail.value,
+    contact:contact.value,
+    premium:type.value==="premium",
+    status:type.value==="premium"?"รอแอดมินอนุมัติ":"แสดงผลแล้ว"
+  };
+  ads.push(ad);
+  localStorage.setItem("ads",JSON.stringify(ads));
+  renderAds();
+  alert("ส่งโฆษณาเรียบร้อย");
+  e.target.reset();
+}
+
+renderAds();
+</script>
+
+</body>
+</html>
